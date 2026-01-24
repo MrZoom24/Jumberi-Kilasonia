@@ -1,26 +1,20 @@
 package tests;
-
 import base.BaseTest;
-import org.openqa.selenium.By;
-import org.openqa.selenium.Alert;
+import io.qameta.allure.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import pages.AlertPage;
 
+@Epic("Homework 3")
+@Feature("Alert Handling")
 public class AlertTests extends BaseTest {
-
     @Test
+    @Description("Verify prompt alert textbox")
     public void alertTextboxTest() {
         driver.get("https://demo.automationtesting.in/Alerts.html");
-
-        driver.findElement(By.xpath("//a[contains(text(),'Alert with Textbox')]")).click();
-        driver.findElement(By.cssSelector("button.btn.btn-info")).click();
-
-        Alert alert = driver.switchTo().alert();
-        alert.sendKeys("Jumberi Kilasonia");
-        alert.accept();
-
-        String result = driver.findElement(By.id("demo1")).getText();
-
-        Assert.assertTrue(result.contains("Jumberi Kilasonia"));
+        AlertPage alertPage = new AlertPage(driver);
+        alertPage.clickAlertWithTextbox();
+        alertPage.enterNameInPrompt("Jumberi Kilasonia");
+        Assert.assertTrue(alertPage.getResultText().contains("Jumberi Kilasonia"));
     }
 }
